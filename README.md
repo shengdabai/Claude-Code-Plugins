@@ -11,6 +11,12 @@ These are the plugins I run every day. They are shared as working references, no
 | [`secret-shield`](secret-shield/) | mod | Before tool output (Bash, Read, MCP, WebFetch …) enters the conversation, replaces high-confidence credentials with placeholders. The model reads the masked version; your screen still shows the original. `/secret-shield on\|off\|status`. |
 | [`tony-cockpit`](tony-cockpit/) | mod | Shows the open task ledger (`.omc/plans/*-todo.md`) progress and next item above the prompt, adds a `/ledger` side pane, and shows a toast at 80% context so you save state before compacting. |
 
+## Try the repository before installing
+
+From a checkout, run `claude plugin validate .` to inspect the marketplace and its plugin manifests without installing them. The current validator may warn that it ignores the `entry` field in Decision Tracker's manifest. A valid marketplace is not proof that a skill activates; confirm it appears in your installed skill list before relying on it.
+
+To try a mod without changing your settings, run `claude plugin test ./secret-shield` or `claude plugin test ./tony-cockpit` from the root. These run the included test files, not a live session with your own data. Use only synthetic examples when testing redaction.
+
 ## Install
 
 ```text
@@ -31,7 +37,7 @@ Check a mod with `claude plugin validate <dir>` and `claude plugin test <dir>`.
 
 - `devflow` was written for one person's workflow. Its rules mention tools and folders from that setup (for example a local complaint dataset or a `launch-check` skill). Treat those lines as examples and replace them with your own sources.
 - Hooks only see Bash command strings and file writes. Deploys hidden behind `npm run deploy`, MCP calls or push-triggered CI are not intercepted.
-- No plugin here sends data anywhere. `secret-shield` and `tony-cockpit` run locally inside Claude Code.
+- `secret-shield` and `tony-cockpit` run inside Claude Code. Redaction is a safeguard for recognized patterns in supported tool output, not a guarantee that a credential cannot reach a model, a transcript, or a third-party tool. Never test with a real secret. Decision Tracker records sensitive decisions locally; review what context you share with a model.
 
 ## 中文说明
 
